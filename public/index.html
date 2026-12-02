@@ -3,291 +3,439 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartTrace IT — Aplikasi Guidance & Tracing Masalah Komputer dan Jaringan</title>
+  <title>SmartTrace IT — Pelaporan, Tracing Masalah &amp; Helpdesk Eskalasi IT</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="topbar no-print">
-    <div class="container topbar-inner">
-      <div class="brand" id="brandHome" role="button" tabindex="0">
-        <div class="brand-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-            <circle cx="12" cy="12" r="4"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title">SmartTrace IT Guidance</div>
-          <div class="brand-subtitle">Sistem Pelaporan Tiket, Tracing Masalah &amp; Panduan Solusi</div>
-        </div>
-      </div>
-
-      <nav class="nav-tabs">
-        <button class="nav-btn active" data-view="dashboard">
-          <span>📋</span> Dashboard &amp; Tiket
-        </button>
-        <button class="nav-btn nav-btn-primary" data-view="create">
-          <span>➕</span> Buat Tiket Masalah
-        </button>
-        <button class="nav-btn" data-view="scanner">
-          <span>🩺</span> Cek Perangkat Ini
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container main-content">
-    <!-- ALUR PROSES BANNER -->
-    <section class="workflow-strip no-print">
-      <div class="workflow-step">
-        <span class="wf-num">1</span>
-        <div>
-          <strong>Buat Tiket Masalah</strong>
-          <small>Laporkan keluhan &amp; gejala perangkat</small>
-        </div>
-      </div>
-      <div class="wf-arrow">→</div>
-      <div class="workflow-step">
-        <span class="wf-num">2</span>
-        <div>
-          <strong>Auto-Trace Diagnostik</strong>
-          <small>Identifikasi domain Network, Hardware, atau Software</small>
-        </div>
-      </div>
-      <div class="wf-arrow">→</div>
-      <div class="workflow-step">
-        <span class="wf-num">3</span>
-        <div>
-          <strong>Laporan Temuan &amp; Panduan</strong>
-          <small>Ikuti petunjuk perbaikan langkah demi langkah</small>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 1: DASHBOARD & DAFTAR TIKET -->
-    <section id="view-dashboard" class="view-section active">
-      <div class="stats-grid" id="statsGrid">
-        <!-- Diisi oleh JS -->
-      </div>
-
-      <div class="card">
-        <div class="card-header-flex">
+  <!-- ==================== LAYAR LOGIN & REGISTRASI ==================== -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-wrapper">
+      <div class="auth-info-panel">
+        <div class="brand-auth">
+          <div class="brand-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
           <div>
-            <h2 class="section-title">Daftar Tiket Pelaporan Masalah</h2>
-            <p class="section-desc">Klik pada tiket untuk melihat hasil penelusuran masalah (tracing), temuan diagnostik, dan panduan mengatasinya.</p>
-          </div>
-          <button class="btn btn-primary" id="btnNewTicketTop">
-            + Buat Tiket Pelaporan Baru
-          </button>
-        </div>
-
-        <div class="filters-bar">
-          <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Cari nomor tiket, judul keluhan, nama pelapor..." />
-          </div>
-          <div class="filter-group">
-            <select id="filterCategory">
-              <option value="all">Semua Bagian (Network / Hardware / Software)</option>
-              <option value="network">🌐 Network (Jaringan)</option>
-              <option value="hardware">🔧 Hardware (Perangkat Keras)</option>
-              <option value="software">💻 Software (Perangkat Lunak)</option>
-            </select>
-            <select id="filterStatus">
-              <option value="all">Semua Status</option>
-              <option value="diagnosed">Terdiagnosis (Baru)</option>
-              <option value="in_progress">Sedang Diperbaiki</option>
-              <option value="resolved">Selesai (Teratasi)</option>
-              <option value="escalated">Dieskalasi ke IT</option>
-            </select>
+            <h1>SmartTrace IT Guidance</h1>
+            <p>Solusi Cerdas Mengatasi Kendala Komputer &amp; Jaringan</p>
           </div>
         </div>
 
-        <div id="ticketList" class="ticket-list">
-          <!-- Diisi oleh JS -->
+        <div class="auth-highlights">
+          <div class="hl-item">
+            <span class="hl-badge">1</span>
+            <div>
+              <strong>Buat Tiket Keluhan Mudah</strong>
+              <p>Ceritakan gejala kendala Anda; sistem otomatis menelusuri apakah masalah di Network, Hardware, atau Software.</p>
+            </div>
+          </div>
+          <div class="hl-item">
+            <span class="hl-badge">2</span>
+            <div>
+              <strong>Panduan Mandiri Langkah demi Langkah</strong>
+              <p>Dapatkan laporan temuan diagnostik dan petunjuk perbaikan praktis yang mudah diikuti.</p>
+            </div>
+          </div>
+          <div class="hl-item">
+            <span class="hl-badge">3</span>
+            <div>
+              <strong>Eskalasi &amp; Diskusi Langsung dengan Tim IT</strong>
+              <p>Belum teratasi? Eskalasi 1-klik ke Teknisi IT untuk mendapatkan bantuan dan balasan langsung.</p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- VIEW 2: FORM BUAT TIKET & TRACING -->
-    <section id="view-create" class="view-section">
-      <div class="card form-card">
-        <div class="card-header-flex">
-          <div>
-            <h2 class="section-title">Buat Tiket Pelaporan &amp; Penelusuran Masalah</h2>
-            <p class="section-desc">Deskripsikan kendala komputer atau jaringan yang dialami. Aplikasi akan menelusuri sumber masalah dan menyusun petunjuk solusinya.</p>
-          </div>
-          <div class="preset-bar">
-            <span class="preset-label">Isi Contoh Cepat:</span>
-            <button type="button" class="btn-chip" data-preset="network">🌐 Contoh Network</button>
-            <button type="button" class="btn-chip" data-preset="hardware">🔧 Contoh Hardware</button>
-            <button type="button" class="btn-chip" data-preset="software">💻 Contoh Software</button>
-          </div>
-        </div>
-
-        <form id="ticketForm">
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="reporterName">Nama Pelapor <span class="req">*</span></label>
-              <input type="text" id="reporterName" required placeholder="Contoh: Rina Wijaya" />
-            </div>
-            <div class="form-group">
-              <label for="department">Divisi / Lokasi Ruang</label>
-              <input type="text" id="department" placeholder="Contoh: Operasional Lt. 2" />
-            </div>
-            <div class="form-group">
-              <label for="deviceName">Nama / Jenis Perangkat</label>
-              <input type="text" id="deviceName" placeholder="Contoh: Laptop Kerja / PC Kasir-01" />
-            </div>
-            <div class="form-group">
-              <label for="urgency">Tingkat Urgensi</label>
-              <select id="urgency">
-                <option value="Rendah">Rendah — Masih dapat bekerja dengan alternatif</option>
-                <option value="Sedang" selected>Sedang — Mengganggu sebagian pekerjaan</option>
-                <option value="Tinggi">Tinggi — Pekerjaan utama terhambat</option>
-                <option value="Kritis">Kritis — Perangkat/jaringan lumpuh total</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="title">Judul Keluhan / Masalah <span class="req">*</span></label>
-            <input type="text" id="title" required placeholder="Contoh: Internet terhubung tapi tidak bisa membuka website kantor" />
-          </div>
-
-          <div class="form-group">
-            <label for="description">Deskripsi Gejala &amp; Kronologi Masalah <span class="req">*</span></label>
-            <textarea id="description" rows="4" required placeholder="Jelaskan apa yang terjadi, pesan error yang muncul (jika ada), serta sejak kapan masalah dialami..."></textarea>
-          </div>
-
-          <div class="form-group">
-            <label>Tandai Gejala yang Dialami (Opsional — membantu akurasi penelusuran)</label>
-            <div class="symptom-tags" id="symptomTagsGroup">
-              <label class="tag-check"><input type="checkbox" value="internet_mati" /> <span>Tidak ada koneksi internet / Wi-Fi putus</span></label>
-              <label class="tag-check"><input type="checkbox" value="browsing_error" /> <span>Gagal buka website / Error DNS</span></label>
-              <label class="tag-check"><input type="checkbox" value="sharing_printer" /> <span>Gagal akses Shared Folder / Printer Jaringan</span></label>
-              <label class="tag-check"><input type="checkbox" value="mati_daya" /> <span>Mati mendadak / Gagal menyala / Bunyi Beep</span></label>
-              <label class="tag-check"><input type="checkbox" value="panas_bising" /> <span>Cepat panas (Overheat) / Kipas bising</span></label>
-              <label class="tag-check"><input type="checkbox" value="storage_penuh" /> <span>Drive C penuh / HDD bunyi klik</span></label>
-              <label class="tag-check"><input type="checkbox" value="layar_input" /> <span>Layar bergaris / No Signal / Keyboard-Mouse macet</span></label>
-              <label class="tag-check"><input type="checkbox" value="bluescreen_boot" /> <span>Layar Biru (Blue Screen) / Gagal masuk Windows</span></label>
-              <label class="tag-check"><input type="checkbox" value="aplikasi_crash" /> <span>Aplikasi Not Responding / Keluar sendiri</span></label>
-              <label class="tag-check"><input type="checkbox" value="driver_update" /> <span>Suara/Kamera/Driver bermasalah usai Update</span></label>
-              <label class="tag-check"><input type="checkbox" value="komputer_lemot" /> <span>Performa lambat / Banyak pop-up iklan</span></label>
-            </div>
-          </div>
-
-          <!-- GUIDED DIAGNOSTIC QUESTIONS -->
-          <div class="guided-box">
-            <div class="guided-header">
-              <strong>🔍 Pertanyaan Penelusuran Terarah (Guided Trace)</strong>
-              <span>Membantu aplikasi melacak titik masalah secara lebih spesifik</span>
-            </div>
-
-            <div class="form-group">
-              <label for="scopeSymptom">1. Secara kasat mata, gejala paling terasa pada bagian apa?</label>
-              <select id="scopeSymptom">
-                <option value="">-- Biarkan sistem menganalisis otomatis dari deskripsi --</option>
-                <option value="connectivity">Koneksi Internet, Wi-Fi, Kabel LAN, atau Jaringan Kantor</option>
-                <option value="physical_device">Kondisi Fisik Perangkat (Daya, Suhu Panas, Layar, Penyimpanan, USB)</option>
-                <option value="os_app">Sistem Windows, Pesan Error Program, atau Aplikasi Kerja</option>
-              </select>
-            </div>
-
-            <div class="form-group conditional-q hidden" id="qNetworkDetail">
-              <label for="networkDetail">2. Bagaimana kondisi indikator jaringan pada layar komputer?</label>
-              <select id="networkDetail">
-                <option value="">-- Pilih kondisi indikator jaringan --</option>
-                <option value="red_cross_no_wifi">Ikon bola dunia / silang merah, Wi-Fi tidak muncul atau kabel LAN tidak terbaca</option>
-                <option value="connected_no_internet">Tertulis "Connected" / "No Internet", atau gagal memuat alamat website</option>
-                <option value="local_lan_printer">Internet lancar, tetapi tidak bisa buka folder server lokal atau printer jaringan</option>
-              </select>
-            </div>
-
-            <div class="form-group conditional-q hidden" id="qPhysicalDetail">
-              <label for="physicalSymptom">2. Gejala fisik apa yang paling sesuai dengan kondisi perangkat?</label>
-              <select id="physicalSymptom">
-                <option value="">-- Pilih gejala fisik perangkat --</option>
-                <option value="power_beep">Komputer mati total, mati tiba-tiba, baterai drop, atau berbunyi beep saat dinyalakan</option>
-                <option value="heat_noise">Bodi terasa sangat panas, kipas meraung keras, atau layar membeku keras</option>
-                <option value="disk_click_full">Muncul peringatan kapasitas disk habis, atau bunyi kasar/klik dari dalam harddisk</option>
-                <option value="screen_keyboard_usb">Monitor gelap "No Signal", layar bergaris, tombol keyboard/mouse/port USB mati</option>
-              </select>
-            </div>
-
-            <div class="form-group conditional-q hidden" id="qSoftwareDetail">
-              <label for="softwareContext">2. Kapan atau bagaimana error perangkat lunak tersebut muncul?</label>
-              <select id="softwareContext">
-                <option value="">-- Pilih konteks error sistem/aplikasi --</option>
-                <option value="specific_app_error">Hanya saat membuka program tertentu (muncul Not Responding, force close, error .dll)</option>
-                <option value="bsod_bootloop">Muncul Layar Biru (Blue Screen / BSOD) atau terjebak Automatic Repair saat booting</option>
-                <option value="after_update">Fungsi perangkat (audio/tampilan/kamera) hilang setelah Windows Update</option>
-                <option value="popup_gradual_slow">Muncul iklan/pop-up sendiri atau sistem sangat berat sejak baru dinyalakan</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- LIVE SYSTEM PROBE TOGGLE -->
-          <div class="probe-toggle-box">
-            <label class="switch-row">
-              <input type="checkbox" id="includeLiveScan" checked />
-              <div class="switch-text">
-                <strong>Sertakan Pemindaian Telemetri Perangkat Ini (Live System &amp; Network Probe)</strong>
-                <span>Memeriksa status Network Adapter, DNS, Ping 8.8.8.8, beban CPU/RAM, ruang Drive C:, dan Uptime OS secara langsung saat tiket dibuat. (Matikan jika Anda melaporkan perangkat milik orang lain).</span>
-              </div>
-            </label>
-          </div>
-
-          <div class="form-actions">
-            <button type="button" class="btn btn-secondary" id="btnCancelCreate">Batal</button>
-            <button type="submit" class="btn btn-primary btn-lg" id="btnSubmitTicket">
-              🚀 Buat Tiket &amp; Mulai Trace Masalah
+        <div class="demo-accounts-box">
+          <div class="demo-title">⚡ Masuk Cepat Akun Demo (1-Klik untuk Uji Coba):</div>
+          <div class="demo-buttons">
+            <button type="button" class="demo-card demo-it" data-demo-user="admin" data-demo-pass="admin123">
+              <span class="demo-role-badge it">🛡️ IT / ADMIN</span>
+              <strong>Rizky Pratama (IT Support)</strong>
+              <small>Lihat semua tiket, terima notifikasi eskalasi &amp; balas user</small>
+            </button>
+            <button type="button" class="demo-card" data-demo-user="budi" data-demo-pass="user123">
+              <span class="demo-role-badge usr">👤 USER</span>
+              <strong>Budi Santoso (Keuangan)</strong>
+              <small>Hanya melihat tiket miliknya sendiri &amp; buat tiket baru</small>
+            </button>
+            <button type="button" class="demo-card" data-demo-user="siti" data-demo-pass="user123">
+              <span class="demo-role-badge usr">👤 USER</span>
+              <strong>Siti Rahmawati (Desain)</strong>
+              <small>Memiliki tiket kritis yang sedang dieskalasi ke IT</small>
             </button>
           </div>
+        </div>
+      </div>
+
+      <div class="auth-form-panel">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Masuk Akun</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Daftar User Baru</button>
+        </div>
+
+        <!-- FORM LOGIN -->
+        <form id="loginForm" class="auth-form">
+          <h2>Selamat Datang Kembali</h2>
+          <p class="auth-sub">Masuk sebagai <strong>User Pelapor</strong> atau <strong>Teknisi IT / Admin</strong>.</p>
+
+          <div id="loginError" class="alert-error hidden"></div>
+
+          <div class="form-group">
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" required autocomplete="username" placeholder="Contoh: budi atau admin" />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan password..." />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnLoginSubmit">
+            Masuk ke Aplikasi →
+          </button>
+
+          <div class="auth-hint-box">
+            <strong>Info Login Manual:</strong><br/>
+            • Akun IT/Admin: <code>admin</code> / <code>admin123</code><br/>
+            • Akun User: <code>budi</code>, <code>siti</code>, atau <code>andi</code> / <code>user123</code>
+          </div>
+        </form>
+
+        <!-- FORM REGISTER USER -->
+        <form id="registerForm" class="auth-form hidden">
+          <h2>Buat Akun User Pelapor</h2>
+          <p class="auth-sub">Daftarkan akun untuk melaporkan dan memantau tiket masalah perangkat Anda.</p>
+
+          <div id="registerError" class="alert-error hidden"></div>
+
+          <div class="form-group">
+            <label for="regName">Nama Lengkap <span class="req">*</span></label>
+            <input type="text" id="regName" required placeholder="Contoh: Dewi Kartika" />
+          </div>
+
+          <div class="form-group">
+            <label for="regDept">Divisi / Unit Kerja</label>
+            <input type="text" id="regDept" placeholder="Contoh: Divisi Akuntansi Lt. 3" />
+          </div>
+
+          <div class="form-group">
+            <label for="regUsername">Username <span class="req">*</span></label>
+            <input type="text" id="regUsername" required placeholder="Huruf kecil/angka, contoh: dewi" />
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password <span class="req">*</span></label>
+            <input type="password" id="regPassword" required placeholder="Minimal 4 karakter" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">
+            Daftar &amp; Langsung Masuk →
+          </button>
         </form>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- VIEW 3: LAPORAN HASIL TRACE & GUIDANCE DETAIL TIKET -->
-    <section id="view-detail" class="view-section">
-      <div class="detail-topbar no-print">
-        <button class="btn btn-secondary" id="btnBackToList">← Kembali ke Daftar Tiket</button>
-        <div class="detail-actions">
-          <button class="btn btn-outline" id="btnRetraceLive">🔄 Trace Ulang + Scan Perangkat</button>
-          <button class="btn btn-outline" id="btnPrintReport">🖨️ Cetak Laporan</button>
-        </div>
-      </div>
-
-      <div id="ticketDetailContainer">
-        <!-- Diisi secara dinamis oleh JS -->
-      </div>
-    </section>
-
-    <!-- VIEW 4: STANDALONE CEK KESEHATAN PERANGKAT INI -->
-    <section id="view-scanner" class="view-section">
-      <div class="card">
-        <div class="card-header-flex">
+  <!-- ==================== APLIKASI UTAMA (SETELAH LOGIN) ==================== -->
+  <div id="appShell" class="hidden">
+    <header class="topbar no-print">
+      <div class="container topbar-inner">
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
           <div>
-            <h2 class="section-title">Pemindaian Langsung Komputer &amp; Jaringan (Live Probe)</h2>
-            <p class="section-desc">Periksa kondisi nyata jaringan (Adapter, DNS, Ping), perangkat keras (CPU, RAM, Penyimpanan), dan sistem operasi pada komputer ini.</p>
+            <div class="brand-title">SmartTrace IT Guidance</div>
+            <div class="brand-subtitle" id="topbarRoleSubtitle">Sistem Pelaporan &amp; Tracing Masalah</div>
           </div>
-          <button class="btn btn-primary" id="btnRunStandaloneScan">🔍 Jalankan Pemindaian Sekarang</button>
         </div>
 
-        <div id="standaloneScanResult" class="scan-result-area">
-          <div class="empty-state">
-            <p>Klik tombol <strong>"Jalankan Pemindaian Sekarang"</strong> untuk mengecek kesehatan Network, Hardware, dan Software komputer Anda secara real-time.</p>
+        <nav class="nav-tabs">
+          <button class="nav-btn active" data-view="dashboard" id="navDashboardBtn">
+            <span>📋</span> <span id="navDashboardLabel">Tiket Saya</span>
+          </button>
+          <button class="nav-btn nav-btn-primary" data-view="create" id="navCreateBtn">
+            <span>➕</span> Buat Tiket Baru
+          </button>
+          <button class="nav-btn" data-view="scanner">
+            <span>🩺</span> Cek Perangkat Ini
+          </button>
+        </nav>
+
+        <div class="user-controls">
+          <!-- NOTIFICATION BELL -->
+          <div class="notif-wrapper">
+            <button type="button" class="notif-btn" id="btnToggleNotif" title="Notifikasi">
+              <span>🔔</span>
+              <span id="notifBadge" class="notif-badge hidden">0</span>
+            </button>
+
+            <div id="notifDropdown" class="notif-dropdown hidden">
+              <div class="notif-header">
+                <strong>Notifikasi Pembaruan</strong>
+                <button type="button" class="link-btn" id="btnMarkAllRead">Tandai semua dibaca</button>
+              </div>
+              <div id="notifList" class="notif-list">
+                <!-- Diisi oleh JS -->
+              </div>
+            </div>
           </div>
+
+          <!-- USER CHIP -->
+          <div class="user-profile-chip">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-meta">
+              <div class="user-name-row">
+                <strong id="userDisplayName">Pengguna</strong>
+                <span id="userRoleBadge" class="role-pill">USER</span>
+              </div>
+              <small id="userDeptDisplay">Divisi</small>
+            </div>
+          </div>
+
+          <button type="button" class="btn-logout" id="btnLogout" title="Keluar / Ganti Akun">
+            Keluar
+          </button>
         </div>
       </div>
-    </section>
-  </main>
+    </header>
 
-  <!-- OVERLAY ANIMASI PROSES TRACING -->
+    <main class="container main-content">
+      <!-- ROLE WELCOME / ESCALATION BANNER -->
+      <div id="roleHeroBanner" class="no-print"></div>
+
+      <!-- VIEW 1: DASHBOARD & DAFTAR TIKET -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2 class="section-title" id="ticketListHeading">Daftar Tiket Saya</h2>
+              <p class="section-desc" id="ticketListSubdesc">Klik pada tiket untuk melihat hasil penelusuran masalah, panduan perbaikan, atau balasan Teknisi IT.</p>
+            </div>
+            <button class="btn btn-primary" id="btnNewTicketTop">
+              + Lapor Masalah Baru
+            </button>
+          </div>
+
+          <!-- QUICK PILL TABS -->
+          <div class="quick-status-pills" id="quickStatusPills">
+            <!-- Diisi dinamis sesuai role oleh JS -->
+          </div>
+
+          <div class="filters-bar">
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="Cari nomor tiket, keluhan, perangkat, atau nama pelapor..." />
+            </div>
+            <div class="filter-group">
+              <select id="filterCategory">
+                <option value="all">Semua Bagian (Network / Hardware / Software)</option>
+                <option value="network">🌐 Network (Jaringan)</option>
+                <option value="hardware">🔧 Hardware (Perangkat Keras)</option>
+                <option value="software">💻 Software (Perangkat Lunak)</option>
+              </select>
+              <select id="filterStatus">
+                <option value="all">Semua Status</option>
+                <option value="escalated">🚨 Dieskalasi ke IT (Butuh Bantuan)</option>
+                <option value="it_handling">🛠️ Sedang Ditangani IT</option>
+                <option value="diagnosed">🔎 Terdiagnosis (Baru)</option>
+                <option value="in_progress">⏳ Sedang Dicoba Mandiri</option>
+                <option value="resolved">✅ Selesai (Teratasi)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="ticketList" class="ticket-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FORM BUAT TIKET & TRACING -->
+      <section id="view-create" class="view-section">
+        <div class="card form-card">
+          <div class="card-header-flex">
+            <div>
+              <h2 class="section-title">Laporkan Masalah Komputer atau Jaringan</h2>
+              <p class="section-desc">Ceritakan kendala Anda dengan bahasa sehari-hari. Aplikasi akan melacak sumber masalahnya dan memberikan petunjuk solusinya.</p>
+            </div>
+            <div class="preset-bar">
+              <span class="preset-label">Coba Contoh Cepat:</span>
+              <button type="button" class="btn-chip" data-preset="network">🌐 Masalah Network</button>
+              <button type="button" class="btn-chip" data-preset="hardware">🔧 Masalah Hardware</button>
+              <button type="button" class="btn-chip" data-preset="software">💻 Masalah Software</button>
+            </div>
+          </div>
+
+          <form id="ticketForm">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="reporterName">Nama Pelapor <span class="req">*</span></label>
+                <input type="text" id="reporterName" required />
+              </div>
+              <div class="form-group">
+                <label for="department">Divisi / Lokasi Ruang</label>
+                <input type="text" id="department" placeholder="Contoh: Divisi Keuangan Lt. 2" />
+              </div>
+              <div class="form-group">
+                <label for="deviceName">Perangkat yang Bermasalah</label>
+                <input type="text" id="deviceName" placeholder="Contoh: Laptop Kerja / PC Meja 04" />
+              </div>
+              <div class="form-group">
+                <label for="urgency">Seberapa Mendesak Kendala Ini?</label>
+                <select id="urgency">
+                  <option value="Rendah">Rendah — Masih bisa bekerja dengan cara lain</option>
+                  <option value="Sedang" selected>Sedang — Cukup menghambat pekerjaan</option>
+                  <option value="Tinggi">Tinggi — Pekerjaan utama terhenti</option>
+                  <option value="Kritis">Kritis — Mati total / berdampak banyak orang</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="title">Ringkasan Masalah (Judul Keluhan) <span class="req">*</span></label>
+              <input type="text" id="title" required placeholder="Contoh: Wi-Fi terhubung tapi tidak bisa membuka website" />
+            </div>
+
+            <div class="form-group">
+              <label for="description">Ceritakan Gejala atau Pesan Error yang Muncul <span class="req">*</span></label>
+              <textarea id="description" rows="4" required placeholder="Jelaskan apa yang terjadi, sejak kapan, atau tulisan error di layar (bila ada)..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Pilih Gejala Cepat (Opsional — klik yang sesuai dengan kondisi Anda)</label>
+              <div class="symptom-tags" id="symptomTagsGroup">
+                <label class="tag-check"><input type="checkbox" value="internet_mati" /> <span>🌐 Internet mati / Wi-Fi putus</span></label>
+                <label class="tag-check"><input type="checkbox" value="browsing_error" /> <span>🌐 Gagal buka website / Error DNS</span></label>
+                <label class="tag-check"><input type="checkbox" value="sharing_printer" /> <span>🖨️ Gagal akses Folder Server / Printer</span></label>
+                <label class="tag-check"><input type="checkbox" value="mati_daya" /> <span>🔌 Mati mendadak / Gagal nyala / Beep</span></label>
+                <label class="tag-check"><input type="checkbox" value="panas_bising" /> <span>🔥 Cepat panas / Kipas berisik</span></label>
+                <label class="tag-check"><input type="checkbox" value="storage_penuh" /> <span>💾 Penyimpanan penuh / HDD bunyi klik</span></label>
+                <label class="tag-check"><input type="checkbox" value="layar_input" /> <span>🖥️ Layar bergaris / Keyboard-Mouse macet</span></label>
+                <label class="tag-check"><input type="checkbox" value="bluescreen_boot" /> <span>🟦 Layar Biru (BSOD) / Gagal masuk Windows</span></label>
+                <label class="tag-check"><input type="checkbox" value="aplikasi_crash" /> <span>⚠️ Aplikasi Not Responding / Keluar sendiri</span></label>
+                <label class="tag-check"><input type="checkbox" value="driver_update" /> <span>🔊 Suara/Kamera hilang usai Update</span></label>
+                <label class="tag-check"><input type="checkbox" value="komputer_lemot" /> <span>🐢 Komputer lambat / Muncul iklan sendiri</span></label>
+              </div>
+            </div>
+
+            <!-- GUIDED DIAGNOSTIC QUESTIONS -->
+            <div class="guided-box">
+              <div class="guided-header">
+                <strong>🧭 Bantuan Penelusuran Cepat (Opsional)</strong>
+                <span>Jawab singkat agar sistem dapat mengisolasi titik masalah lebih akurat</span>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label for="scopeSymptom">1. Kendala paling terasa pada bagian apa?</label>
+                <select id="scopeSymptom">
+                  <option value="">-- Biarkan sistem menelusuri otomatis dari cerita di atas --</option>
+                  <option value="connectivity">Koneksi Internet, Wi-Fi, Kabel LAN, atau Jaringan Kantor</option>
+                  <option value="physical_device">Fisik Perangkat (Mati daya, Panas, Layar, Harddisk, Keyboard/USB)</option>
+                  <option value="os_app">Sistem Windows, Error Aplikasi Kerja, atau Driver</option>
+                </select>
+              </div>
+
+              <div class="form-group conditional-q hidden" id="qNetworkDetail">
+                <label for="networkDetail">2. Bagaimana tanda jaringan di pojok layar komputer?</label>
+                <select id="networkDetail">
+                  <option value="">-- Pilih kondisi indikator --</option>
+                  <option value="red_cross_no_wifi">Ikon bola dunia / silang merah, Wi-Fi hilang atau kabel LAN tidak terbaca</option>
+                  <option value="connected_no_internet">Tertulis "Connected / No Internet", atau browser gagal membuka situs</option>
+                  <option value="local_lan_printer">Internet normal, tapi gagal akses printer jaringan atau folder bersama</option>
+                </select>
+              </div>
+
+              <div class="form-group conditional-q hidden" id="qPhysicalDetail">
+                <label for="physicalSymptom">2. Gejala fisik mana yang paling mendekati?</label>
+                <select id="physicalSymptom">
+                  <option value="">-- Pilih gejala fisik --</option>
+                  <option value="power_beep">Mati total, sering mati tiba-tiba, baterai bocor, atau bunyi beep</option>
+                  <option value="heat_noise">Bodi panas berlebih, suara kipas kencang, atau layar macet total</option>
+                  <option value="disk_click_full">Drive C merah/penuh, atau bunyi klik dari dalam harddisk</option>
+                  <option value="screen_keyboard_usb">Layar "No Signal"/bergaris, atau keyboard/mouse/USB tidak berfungsi</option>
+                </select>
+              </div>
+
+              <div class="form-group conditional-q hidden" id="qSoftwareDetail">
+                <label for="softwareContext">2. Kapan error perangkat lunak tersebut terjadi?</label>
+                <select id="softwareContext">
+                  <option value="">-- Pilih situasi error --</option>
+                  <option value="specific_app_error">Saat membuka aplikasi tertentu (Not Responding / force close / error .dll)</option>
+                  <option value="bsod_bootloop">Muncul Layar Biru (Blue Screen) atau gagal masuk ke desktop Windows</option>
+                  <option value="after_update">Muncul tepat setelah Windows Update (suara/kamera/resolusi bermasalah)</option>
+                  <option value="popup_gradual_slow">Banyak pop-up aneh atau komputer terasa berat sejak baru dinyalakan</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- LIVE SYSTEM PROBE TOGGLE -->
+            <div class="probe-toggle-box">
+              <label class="switch-row">
+                <input type="checkbox" id="includeLiveScan" checked />
+                <div class="switch-text">
+                  <strong>Pindai Otomatis Kondisi Komputer &amp; Jaringan Ini Sekarang</strong>
+                  <span>Mengecek langsung Network Adapter, DNS, Ping Internet, CPU, RAM, dan ruang Drive C: untuk melengkapi laporan temuan. (Matikan centang jika kendala terjadi di perangkat lain).</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="btnCancelCreate">Kembali</button>
+              <button type="submit" class="btn btn-primary btn-lg" id="btnSubmitTicket">
+                🚀 Kirim Tiket &amp; Telusuri Masalah Sekarang
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 3: DETAIL TIKET, LAPORAN TRACE, GUIDANCE & DISKUSI IT -->
+      <section id="view-detail" class="view-section">
+        <div class="detail-topbar no-print">
+          <button class="btn btn-secondary" id="btnBackToList">← Kembali ke Daftar Tiket</button>
+          <div class="detail-actions">
+            <button class="btn btn-outline" id="btnJumpToChat">💬 Diskusi &amp; Eskalasi IT</button>
+            <button class="btn btn-outline" id="btnRetraceLive">🔄 Trace Ulang + Scan Perangkat</button>
+            <button class="btn btn-outline" id="btnPrintReport">🖨️ Cetak Laporan</button>
+          </div>
+        </div>
+
+        <div id="ticketDetailContainer"></div>
+      </section>
+
+      <!-- VIEW 4: STANDALONE CEK PERANGKAT -->
+      <section id="view-scanner" class="view-section">
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2 class="section-title">Cek Kesehatan Komputer &amp; Jaringan Saat Ini</h2>
+              <p class="section-desc">Periksa langsung apakah jaringan internet, RAM, prosesor, dan penyimpanan komputer Anda dalam kondisi sehat.</p>
+            </div>
+            <button class="btn btn-primary" id="btnRunStandaloneScan">🔍 Mulai Cek Perangkat</button>
+          </div>
+
+          <div id="standaloneScanResult" class="scan-result-area">
+            <div class="empty-state">
+              <p>Klik tombol <strong>"Mulai Cek Perangkat"</strong> untuk melihat kondisi nyata Network, Hardware, dan Software komputer ini.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL ANIMASI TRACING -->
   <div id="traceModal" class="modal-overlay hidden no-print">
     <div class="modal-box">
       <div class="spinner-ring"></div>
-      <h3>Menelusuri Sumber Masalah (Tracing)...</h3>
-      <p id="traceStepText">Mengekstrak laporan gejala tiket...</p>
+      <h3>Menelusuri Sumber Masalah...</h3>
+      <p id="traceStepText">Menganalisis keluhan pada tiket...</p>
       <div class="trace-progress-track">
         <div class="trace-progress-fill" id="traceProgressBar"></div>
       </div>
@@ -299,7 +447,25 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
+  <!-- MODAL ESKALASI RAMAH PENGGUNA -->
+  <div id="escalateModal" class="modal-overlay hidden no-print">
+    <div class="modal-box modal-box-left">
+      <h3>🚨 Eskalasi Tiket ke Teknisi IT</h3>
+      <p style="margin-bottom: 12px;">Tim IT akan langsung menerima notifikasi prioritas dan dapat membalas serta menangani kendala Anda.</p>
+      <form id="escalateForm">
+        <div class="form-group">
+          <label for="escalateReason">Ceritakan singkat kendala lanjutan / langkah apa yang belum berhasil:</label>
+          <textarea id="escalateReason" rows="3" required placeholder="Contoh: Sudah mencoba langkah 1 dan 2, tetapi internet masih terputus / perangkat masih bermasalah. Mohon bantuan tim IT."></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn btn-secondary" id="btnCancelEscalate">Batal</button>
+          <button type="submit" class="btn btn-danger">Kirim Eskalasi ke IT Sekarang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
   <div id="toast" class="toast hidden no-print"></div>
 
   <script src="/app.js"></script>
