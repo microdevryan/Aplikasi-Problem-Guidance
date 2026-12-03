@@ -1,7 +1,7 @@
 {
-  "name": "aplikasi-problem-guidance",
-  "version": "1.0.0",
-  "description": "",
+  "name": "smarttrace",
+  "version": "2.1.0",
+  "description": "SmartTrace — Aplikasi Pelaporan Tiket, Tracing Masalah Komputer & Jaringan, serta Helpdesk Eskalasi IT",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

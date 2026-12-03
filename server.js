@@ -383,5 +383,5 @@ app.delete('/api/tickets/:id', requireAuth, (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server IT Problem Guidance berjalan di http://localhost:${PORT}`);
+  console.log(`Server SmartTrace berjalan di http://localhost:${PORT}`);
 });

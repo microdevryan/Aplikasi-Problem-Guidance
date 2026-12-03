@@ -1,4 +1,4 @@
-# SmartTrace IT Guidance — Aplikasi Pelaporan, Tracing Masalah & Helpdesk Eskalasi IT
+# SmartTrace — Aplikasi Pelaporan, Tracing Masalah & Helpdesk Eskalasi IT
 
 Aplikasi web interaktif untuk pelaporan tiket kendala komputer & jaringan, penelusuran (*tracing*) otomatis sumber masalah (**Network**, **Hardware**, atau **Software**), panduan perbaikan mandiri, serta sistem **Eskalasi & Diskusi Tindak Lanjut dengan Tim IT**.
 
