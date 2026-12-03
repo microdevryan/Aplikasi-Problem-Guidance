@@ -40,6 +40,16 @@ Buka browser ke: `http://localhost:3000`
 
 ## Riwayat Pembaruan (Update Summary & Description)
 
+### v2.1 — Direct `file://` Compatibility, Standalone Offline Fallback & Quick Launcher
+**Ringkasan (Recap Summary):**
+Memperbaiki pemuatan aset CSS/JS agar halaman `public/index.html` tampil penuh ketika dibuka langsung dari File Explorer (`file://`), menambahkan dukungan CORS untuk koneksi otomatis ke server lokal, menyediakan mode cadangan mandiri (*Standalone Browser Mode*) berbasis `localStorage` ketika server Node.js belum dijalankan, serta menambahkan skrip peluncur cepat `Jalankan-Aplikasi.bat`.
+
+**Deskripsi Detail Pembaruan (Update Description):**
+- **Perbaikan Relative Asset Path (`public/index.html`):** Mengubah jalur referensi `/styles.css` dan `/app.js` menjadi `./styles.css` dan `./app.js` agar tampilan desain CSS dan logika JavaScript tetap termuat saat dibuka langsung via protokol `file://`.
+- **Dukungan CORS & Auto-Connect (`server.js`, `public/app.js`):** Menambahkan header CORS pada Express server dan deteksi origin otomatis sehingga halaman `file://` dapat langsung berkomunikasi dengan `http://localhost:3000` saat server aktif.
+- **Standalone Browser Fallback (`public/localBackend.js`):** Menambahkan mesin backend lokal berbasis `localStorage` di sisi browser agar seluruh fitur utama (Login User/IT, RBAC tiket, Auto-Trace masalah, Eskalasi, Notifikasi, dan Reply dua arah) tetap berjalan meskipun server Node.js sedang mati.
+- **Peluncur Cepat Windows (`Jalankan-Aplikasi.bat`):** Menambahkan file *batch* 1-klik untuk menjalankan server Node.js sekaligus membuka `http://localhost:3000` di browser.
+
 ### v2.0 — Multi-Role Authentication, IT Escalation Workflow & UX Upgrade
 **Ringkasan (Recap Summary):**
 Pembaruan ini menambahkan sistem autentikasi berbasis peran (**User Pelapor** vs **IT/Admin**), isolasi privasi tiket per pengguna, alur eskalasi berlanjut ke tim IT beserta sistem notifikasi *real-time*, fitur diskusi/balasan dua arah (*reply thread*), serta penyempurnaan antarmuka (*UI/UX*) agar lebih ramah pengguna.

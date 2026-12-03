@@ -55,6 +55,28 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
 }
 
+const API_ORIGIN = window.location.protocol === 'file:' ? 'http://localhost:3000' : '';
+
+async function requestWithFallback(url, options = {}) {
+  const isLoginOrReg = url === '/api/auth/login' || url === '/api/auth/register';
+  if (!isLoginOrReg && state.token && state.token.startsWith('local_') && window.LocalFallbackAPI) {
+    return window.LocalFallbackAPI.handle(url, options, state.token);
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
+    const res = await fetch(`${API_ORIGIN}${url}`, { ...options, signal: controller.signal });
+    clearTimeout(timer);
+    return res;
+  } catch (err) {
+    if (window.LocalFallbackAPI) {
+      return window.LocalFallbackAPI.handle(url, options, state.token);
+    }
+    throw err;
+  }
+}
+
 async function apiFetch(url, options = {}) {
   const headers = { ...(options.headers || {}) };
   if (state.token) {
@@ -63,7 +85,7 @@ async function apiFetch(url, options = {}) {
   if (options.body && !headers['Content-Type']) {
     headers['Content-Type'] = 'application/json';
   }
-  const res = await fetch(url, { ...options, headers });
+  const res = await requestWithFallback(url, { ...options, headers });
   if (res.status === 401 && state.token) {
     handleLogout(false);
     showToast('Sesi login telah berakhir, silakan masuk kembali.');
@@ -167,7 +189,7 @@ async function performLogin(username, password) {
   errEl.classList.add('hidden');
 
   try {
-    const res = await fetch('/api/auth/login', {
+    const res = await requestWithFallback('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password })
@@ -1231,7 +1253,7 @@ document.addEventListener('DOMContentLoaded', () => {
     errEl.classList.add('hidden');
 
     try {
-      const res = await fetch('/api/auth/register', {
+      const res = await requestWithFallback('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
